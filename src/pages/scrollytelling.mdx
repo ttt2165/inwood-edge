@@ -1,13 +1,12 @@
 import PageLayout from "@layouts/PageLayout.astro";
-import { SITE } from "@consts";
 import { Scrollytelling, loadScrollytellingConfig } from "@maplibre-yaml/astro";
 
 {/*
-  The story is src/stories/nyc.yaml: the map, its layers and every chapter.
-  It is checked when the site builds.
+  The story is src/stories/inwood-edge.yaml: the map, its layers and every
+  chapter. It is checked when the site builds.
 */}
-export const story = await loadScrollytellingConfig("./src/stories/nyc.yaml");
+export const story = await loadScrollytellingConfig("./src/stories/inwood-edge.yaml");
 
-<PageLayout title="Scrollytelling" description={SITE.DESCRIPTION} bleed>
+<PageLayout title="Inwood's Edge: The Story" description="How a remade shoreline decides who can invest on Inwood's waterfront, from 1891 to the 2080s." bleed>
   <Scrollytelling config={story} />
 </PageLayout>
