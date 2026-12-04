@@ -3,10 +3,98 @@ import { Scrollytelling, loadScrollytellingConfig } from "@maplibre-yaml/astro";
 
 {/*
   The story is src/stories/inwood-edge.yaml: the map, its layers and every
-  chapter. It is checked when the site builds.
+  chapter. It is checked when the site builds. The layer legend with on/off
+  switches is the script at the bottom of this page.
 */}
 export const story = await loadScrollytellingConfig("./src/stories/inwood-edge.yaml");
 
 <PageLayout title="Inwood's Edge: The Story" description="How a remade shoreline decides who can invest on Inwood's waterfront, from 1891 to the 2080s." bleed>
   <Scrollytelling config={story} />
+  <aside id="layer-legend" class="layer-legend" aria-label="Map layers" hidden>
+    <button type="button" class="ll-head" aria-expanded="true">Map layers</button>
+    <div class="ll-body"></div>
+  </aside>
 </PageLayout>
+
+<script>
+{`
+// Legend with on/off switches (colors match the layers in the story YAML). It lists the layers the current chapter shows;
+// unchecking a box hides that layer until the next chapter resets the map.
+const LAYERS = [
+  ["buildings-today", "Inwood's buildings today", "box", "#9fb3c6"],
+  ["study-area", "Study area, Dyckman St to W 218th St", "dash", "#e8eef2"],
+  ["shoreline-1924", "1924 shoreline", "line", "#ff5a4e"],
+  ["made-land", "Made land (filled since 1924)", "box", "#ff8a3d"],
+  ["sandy-2012", "Sandy flood extent (2012)", "box", "#b388ff"],
+  ["fema", "FEMA 1% flood zone (today)", "box", "#3fa9f5"],
+  ["coastal-zone", "Coastal Zone Boundary (NYC)", "dash", "#5eead4"],
+  ["inwood-wap", "Inwood Waterfront Access Plan", "box", "#2ee59d"],
+  ["wap-flag-lots", "Flagged lots inside the plan (24)", "box", "#ffc300"],
+  ["cz-flag-lots", "Other flagged lots in the Coastal Zone (174)", "box", "#f472b6"],
+  ["e-lots", "(E)-designated lot", "box", "#ff4d6d"],
+  ["special-district", "Special Inwood District", "line", "#c77dff"],
+  ["flag-lots", "Lots by number of flags", "ramp", ["#ffd166", "#f77f00", "#ef233c"]],
+  ["new-buildings", "New buildings since 2018", "dots", ["#f4f4f4", "#2ee59d"]],
+  ["flood-2080s", "2080s 100-year floodplain", "line", "#4cc9f0"],
+  ["homes-2080s", "Homes inside the 2080s floodplain", "box", "#4cc9f0"],
+  ["other-waterfronts", "Other NYC waterfronts", "dots", ["#ff5a4e", "#f4f4f4"]],
+];
+const GLOW = { "wap-flag-lots": "wap-flag-lots-edge", "fema": "fema-edge", "shoreline-1924": "shoreline-1924-glow", "flood-2080s": "flood-2080s-glow" };
+const NOTES = {
+  "flag-lots": "yellow and low: 1 flag, orange: 2, red and tall: 3",
+  "new-buildings": "white: private, green: public, nonprofit or affordable",
+  "homes-2080s": "height shows the number of homes",
+  "buildings-today": "height shows each roof height",
+};
+function swatch(kind, c) {
+  if (kind === "ramp" || kind === "dots") {
+    return '<span class="ll-sw ll-' + kind + '">' + c.map(x => '<i style="background:' + x + '"></i>').join("") + "</span>";
+  }
+  return '<span class="ll-sw ll-' + kind + '" style="--c:' + c + '"></span>';
+}
+function start(map) {
+  const box = document.getElementById("layer-legend");
+  const body = box.querySelector(".ll-body");
+  const head = box.querySelector(".ll-head");
+  head.addEventListener("click", () => {
+    const open = head.getAttribute("aria-expanded") !== "true";
+    head.setAttribute("aria-expanded", String(open));
+    box.classList.toggle("closed", !open);
+  });
+  let lastKey = "";
+  function render(force) {
+    const on = LAYERS.filter(([id]) => map.getLayer(id) && map.getLayoutProperty(id, "visibility") !== "none");
+    const key = on.map(l => l[0]).join(",");
+    if (!force && (key === lastKey || box.dataset.user === "1")) return;
+    lastKey = key;
+    const shown = LAYERS.filter(([id]) => map.getLayer(id) && (key.split(",").includes(id)));
+    box.hidden = shown.length === 0;
+    body.innerHTML = shown.map(([id, label, kind, c]) =>
+      '<label class="ll-row"><input type="checkbox" checked data-id="' + id + '">' +
+      swatch(kind, c) + '<span class="ll-text">' + label +
+      (NOTES[id] ? '<small>' + NOTES[id] + '</small>' : '') + '</span></label>').join("");
+  }
+  body.addEventListener("change", e => {
+    const t = e.target;
+    if (!t.dataset || !t.dataset.id) return;
+    box.dataset.user = "1";
+    map.setLayoutProperty(t.dataset.id, "visibility", t.checked ? "visible" : "none");
+    if (GLOW[t.dataset.id] && map.getLayer(GLOW[t.dataset.id])) map.setLayoutProperty(GLOW[t.dataset.id], "visibility", t.checked ? "visible" : "none");
+  });
+  document.addEventListener("ml-scrollytelling:chapter", () => {
+    box.dataset.user = "0";
+    setTimeout(() => render(true), 60);
+  });
+  map.on("idle", () => render(false));
+  render(true);
+}
+function find() {
+  const el = document.querySelector("ml-map");
+  const map = el && typeof el.getMap === "function" ? el.getMap() : null;
+  if (map && map.loaded()) { start(map); return; }
+  if (map) { map.once("load", () => start(map)); return; }
+  setTimeout(find, 300);
+}
+find();
+`}
+</script>
