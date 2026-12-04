@@ -9,12 +9,12 @@
 #   -> the four-flag screen -> who invests -> other waterfronts -> 2080s -> so what
 type: scrollytelling
 id: inwood-edge-story
-theme: light
+theme: dark
 showMarkers: true
-markerColor: "#c0392b"
+markerColor: "#ff5a4e"
 
 config:
-  mapStyle: "/style.json"
+  mapStyle: "/style_dark.json"
   center: [-73.9190, 40.8652]
   zoom: 14.2
   interactive: false
@@ -29,31 +29,10 @@ layers:
     layout:
       visibility: none
     paint:
-      line-color: "#333333"
-      line-width: 1.5
+      line-color: "#e8eef2"
+      line-width: 1.6
+      line-opacity: 0.8
       line-dasharray: [2, 2]
-
-  - id: made-land
-    type: fill
-    source:
-      type: geojson
-      url: "/data/made_land.geojson"
-    layout:
-      visibility: none
-    paint:
-      fill-color: "#a0522d"
-      fill-opacity: 0.45
-
-  - id: sandy-2012
-    type: fill
-    source:
-      type: geojson
-      url: "/data/sandy_2012.geojson"
-    layout:
-      visibility: none
-    paint:
-      fill-color: "#7b3294"
-      fill-opacity: 0.4
 
   - id: fema
     type: fill
@@ -63,8 +42,124 @@ layers:
     layout:
       visibility: none
     paint:
-      fill-color: "#2b7bba"
-      fill-opacity: 0.35
+      fill-color: "#3fa9f5"
+      fill-opacity: 0.32
+
+  # Outline of the FEMA 1% zone, so it stays readable under other layers.
+  - id: made-land
+    type: fill
+    source:
+      type: geojson
+      url: "/data/made_land.geojson"
+    layout:
+      visibility: none
+    paint:
+      fill-color: "#ff8a3d"
+      fill-opacity: 0.5
+
+  - id: sandy-2012
+    type: fill
+    source:
+      type: geojson
+      url: "/data/sandy_2012.geojson"
+    layout:
+      visibility: none
+    paint:
+      fill-color: "#b388ff"
+      fill-opacity: 0.45
+
+  # Outline of the FEMA 1% zone, so it stays readable under other layers.
+  - id: fema-edge
+    type: line
+    source:
+      type: geojson
+      url: "/data/fema_1pct_AE.geojson"
+    layout:
+      visibility: none
+    paint:
+      line-color: "#7cc8ff"
+      line-width: 1.2
+      line-opacity: 0.9
+
+  # NYC DCP Coastal Zone Boundary (WRP), clipped to northern Manhattan.
+  - id: coastal-zone
+    type: line
+    source:
+      type: geojson
+      url: "/data/coastal_zone.geojson"
+    layout:
+      visibility: none
+    paint:
+      line-color: "#5eead4"
+      line-width: 2
+      line-dasharray: [3, 2]
+      line-opacity: 0.95
+
+  # NYC DCP Inwood Waterfront Access Plan (ZR 142-60, adopted 8/8/2018).
+  - id: inwood-wap
+    type: fill
+    source:
+      type: geojson
+      url: "/data/inwood_wap.geojson"
+    layout:
+      visibility: none
+    paint:
+      fill-color: "#2ee59d"
+      fill-opacity: 0.45
+      fill-outline-color: "#2ee59d"
+
+  - id: cz-flag-lots
+    type: fill
+    source:
+      type: geojson
+      url: "/data/cz_flag_lots.geojson"
+    layout:
+      visibility: none
+    paint:
+      fill-color: "#f472b6"
+      fill-opacity: 0.55
+    interactive:
+      hover:
+        cursor: pointer
+      click:
+        popup:
+          - h3:
+              - property: address
+          - p:
+              - str: "Flags: "
+              - property: flag_list
+
+  - id: wap-flag-lots
+    type: fill
+    source:
+      type: geojson
+      url: "/data/wap_flag_lots.geojson"
+    layout:
+      visibility: none
+    paint:
+      fill-color: "#ffc300"
+      fill-opacity: 0.85
+    interactive:
+      hover:
+        cursor: pointer
+      click:
+        popup:
+          - h3:
+              - property: address
+          - p:
+              - str: "Flags: "
+              - property: flag_list
+
+  - id: wap-flag-lots-edge
+    type: line
+    source:
+      type: geojson
+      url: "/data/wap_flag_lots.geojson"
+    layout:
+      visibility: none
+    paint:
+      line-color: "#fff3b0"
+      line-width: 1.2
 
   - id: e-lots
     type: fill
@@ -74,9 +169,9 @@ layers:
     layout:
       visibility: none
     paint:
-      fill-color: "#d7191c"
-      fill-opacity: 0.35
-      fill-outline-color: "#a50f15"
+      fill-color: "#ff4d6d"
+      fill-opacity: 0.6
+      fill-outline-color: "#ff8fa3"
     interactive:
       hover:
         cursor: pointer
@@ -99,31 +194,58 @@ layers:
     layout:
       visibility: none
     paint:
-      line-color: "#6a3d9a"
+      line-color: "#c77dff"
       line-width: 2.5
       line-dasharray: [3, 2]
 
   # The four-flag screen: lots with 1, 2 or 3 flags. Lots with no flags are not drawn.
+  - id: buildings-today
+    type: fill-extrusion
+    source:
+      type: geojson
+      url: "/data/buildings_today.geojson"
+    layout:
+      visibility: none
+    paint:
+      fill-extrusion-color: ["interpolate", ["linear"], ["get", "h"], 4, "#5b6f84", 20, "#9fb3c6", 45, "#dfe9f2", 80, "#ffffff"]
+      fill-extrusion-height: ["get", "h"]
+      fill-extrusion-base: 0
+      fill-extrusion-opacity: 0.92
+    interactive:
+      hover:
+        cursor: pointer
+      click:
+        popup:
+          - h3:
+              - str: "Building"
+          - p:
+              - str: "Roof height (m): "
+              - property: h
+          - p:
+              - str: "Year built: "
+              - property: yr
+
   - id: flag-lots
-    type: fill
+    type: fill-extrusion
     source:
       type: geojson
       url: "/data/flag_lots.geojson"
     layout:
       visibility: none
     paint:
-      fill-color:
+      fill-extrusion-color:
         - match
         - ["get", "nflags"]
         - 1
-        - "#fed976"
+        - "#ffd166"
         - 2
-        - "#fd8d3c"
+        - "#f77f00"
         - 3
-        - "#bd0026"
+        - "#ef233c"
         - "#cccccc"
-      fill-opacity: 0.7
-      fill-outline-color: "#ffffff"
+      fill-extrusion-height: ["*", ["get", "nflags"], 14]
+      fill-extrusion-base: 0
+      fill-extrusion-opacity: 0.88
     interactive:
       hover:
         cursor: pointer
@@ -147,8 +269,21 @@ layers:
     layout:
       visibility: none
     paint:
-      line-color: "#c0392b"
+      line-color: "#ff5a4e"
       line-width: 2.5
+
+  - id: shoreline-1924-glow
+    type: line
+    source:
+      type: geojson
+      url: "/data/shoreline_1924.geojson"
+    layout:
+      visibility: none
+    paint:
+      line-color: "#ff5a4e"
+      line-width: 12
+      line-blur: 9
+      line-opacity: 0.45
 
   - id: flood-2080s
     type: line
@@ -158,21 +293,35 @@ layers:
     layout:
       visibility: none
     paint:
-      line-color: "#08306b"
+      line-color: "#4cc9f0"
       line-width: 2.5
       line-dasharray: [2, 1]
 
+  - id: flood-2080s-glow
+    type: line
+    source:
+      type: geojson
+      url: "/data/flood_2080s_100yr.geojson"
+    layout:
+      visibility: none
+    paint:
+      line-color: "#4cc9f0"
+      line-width: 14
+      line-blur: 10
+      line-opacity: 0.4
+
   - id: homes-2080s
-    type: fill
+    type: fill-extrusion
     source:
       type: geojson
       url: "/data/homes_exposed_2080s.geojson"
     layout:
       visibility: none
     paint:
-      fill-color: "#08519c"
-      fill-opacity: 0.4
-      fill-outline-color: "#08306b"
+      fill-extrusion-color: "#4cc9f0"
+      fill-extrusion-opacity: 0.8
+      fill-extrusion-height: ["min", 90, ["+", 6, ["*", 0.25, ["coalesce", ["get", "UnitsRes"], 0]]]]
+      fill-extrusion-base: 0
     interactive:
       hover:
         cursor: pointer
@@ -200,12 +349,12 @@ layers:
         - match
         - ["get", "sponsor"]
         - "Public, nonprofit or 100% affordable"
-        - "#1a9850"
+        - "#2ee59d"
         - "Private developer"
-        - "#252525"
+        - "#f4f4f4"
         - "#999999"
-      circle-stroke-color: "#ffffff"
-      circle-stroke-width: 2
+      circle-stroke-color: "#0e141b"
+      circle-stroke-width: 2.5
     interactive:
       hover:
         cursor: pointer
@@ -238,9 +387,9 @@ layers:
         - match
         - ["get", "name"]
         - "Inwood"
-        - "#c0392b"
-        - "#252525"
-      circle-stroke-color: "#ffffff"
+        - "#ff5a4e"
+        - "#f4f4f4"
+      circle-stroke-color: "#0e141b"
       circle-stroke-width: 2
 
   - id: other-waterfronts-labels
@@ -256,8 +405,8 @@ layers:
       text-offset: [0, 1.3]
       text-anchor: top
     paint:
-      text-color: "#222222"
-      text-halo-color: "#ffffff"
+      text-color: "#f4f4f4"
+      text-halo-color: "#0e141b"
       text-halo-width: 2
 
   - id: place-names
@@ -272,115 +421,149 @@ layers:
       text-size: 12
       text-letter-spacing: 0.1
     paint:
-      text-color: "#333333"
-      text-halo-color: "#ffffff"
+      text-color: "#dfe7ec"
+      text-halo-color: "#0e141b"
       text-halo-width: 1.5
 
 chapters:
 
   - id: intro
     title: "Inwood's Edge"
+    image: "/img/hero_1924.jpg"
     description: >-
-      <p class="byline">TY'KEA TRICHELLE TALBERT | FINAL ATLAS | ARCH 6939</p>
-      <p>How a remade shoreline shapes who invests in Inwood, from Dyckman Street
-      to West 218th Street (dashed line).</p>
-      <p><b>The question:</b> how did the remaking of Inwood's eastern waterfront
-      create the flood and environmental risk on today's lots, and how does that
-      risk shape who invests?</p>
-      <p><b>The short answer:</b> the made edge does not stop investment. It
-      decides who can invest.</p>
-      <p class="hint">Scroll to follow the edge from 1891 to the 2080s. On the
-      later maps you can click a lot or a building for details.</p>
-    center: [-73.9175, 40.8655]
-    zoom: 14.2
+      <p class="caption">Sherman Creek in the 1924 aerial survey, before the
+      last fill.</p>
+      <p class="lede">Evaluating Inwood's Edge: How a remade shoreline influences
+      future investments</p>
+      <p>A map story of Manhattan's northern tip, from the creek and marsh of
+      1891 to the floodplain of the 2080s.</p>
+      <p>The map shows all 626 of Inwood's buildings as they stand today.</p>
+      <p><a class="pdf-link" href="/inwood-edge/files/Talbert_ARCH6939_Inwoods_Edge_Final_Atlas.pdf"
+      target="_blank" rel="noopener">Read the full atlas (PDF, 14 pages)</a></p>
+      <p class="hint">Scroll to begin.</p>
+    center: [-73.9235, 40.8668]
+    zoom: 14.45
+    pitch: 55
+    bearing: -25
     alignment: left
     layers:
-      show: [study-area, place-names]
+      show: [buildings-today, study-area]
+      hide: [building-3d]
+
+  - id: study-area-intro
+    title: "The study area and its waterfront rules"
+    description: >-
+      <p class="kicker">INTRODUCTION · THE STUDY AREA TODAY</p>
+      <p class="stat"><span>764 lots</span> tested from Dyckman St to W 218th St</p>
+      <p class="stat"><span style="color:#5eead4">198 lots</span> in the Coastal Zone Boundary</p>
+      <p class="stat"><span style="color:#ffc300">24 lots</span> in the Waterfront Access Plan</p>
+      <p><span class="key line" style="background:#5eead4"></span> Coastal Zone Boundary<br>
+      <span class="key" style="background:#2ee59d"></span> Inwood Waterfront Access Plan<br>
+      <span class="key" style="background:#ffc300"></span> 24 flagged lots inside the plan<br>
+      <span class="key" style="background:#f472b6"></span> 174 other flagged lots in the Coastal Zone<br>
+      <span class="key" style="background:#3fa9f5"></span> FEMA 1% flood zone (today)</p>
+      <p class="sowhat"><b>Deal or No Deal:</b> each lot adds environmental
+      reviews, which include testing or flood-design costs, before a deal
+      closes. This also includes the additional flood insurance that investors
+      have to keep in mind.</p>
+      <p class="hint">Use the legend to turn layers on and off. On later maps
+      you can click a lot or a building for details.</p>
+    center: [-73.9180, 40.8655]
+    zoom: 14.4
+    pitch: 45
+    bearing: -20
+    speed: 0.6
+    alignment: left
+    layers:
+      show: [fema, fema-edge, coastal-zone, inwood-wap, cz-flag-lots, wap-flag-lots, wap-flag-lots-edge, study-area, place-names, building-3d]
+      hide: [buildings-today]
 
   - id: creek-and-marsh
     title: "1891: Creek and marsh"
     image: "/img/bromley_1891.jpg"
     description: >-
-      <p class="caption">G. W. Bromley, Atlas of the City of New York, 1891, Plate 45.</p>
+      <p class="kicker">CHAPTER 1 · 1891</p>
+      <p class="caption">Inwood's Harlem River edge in 1891.</p>
       <p>In 1891 the Harlem River side of Inwood was still Sherman Creek, salt
       marsh and open river edge. Streets had been drawn on paper, but most of
       the land along the water was not yet built.</p>
-      <p><span class="key line" style="background:#c0392b"></span> The 1924
-      shoreline. Everything on the river side of this line was still creek,
-      marsh or open water in 1924.</p>
-      <p class="sowhat"><b>So what:</b> much of today's waterfront is not
-      natural ground. It was made.</p>
-      <p class="note">The 1891 plate is shown as a picture because it is not
-      yet lined up with the map.</p>
+      <p class="sowhat"><b>Deal or No Deal:</b> Made land is land that didn't
+      exist before. Made land sits where the water used to be, so it's usually
+      low. Over the decades they were filled in for rail yards, garages and
+      industry.</p>
     center: [-73.9175, 40.8640]
     zoom: 14.6
+    pitch: 40
+    bearing: -15
     alignment: left
     layers:
-      show: [shoreline-1924, study-area, place-names]
+      show: [fema, fema-edge, shoreline-1924, shoreline-1924-glow, study-area, place-names]
+      hide: [coastal-zone, inwood-wap, cz-flag-lots, wap-flag-lots, wap-flag-lots-edge]
 
   - id: edge-filled
     title: "1924 to 1951: The edge gets filled"
     image: "/img/miramar_garage_1940.jpg"
     description: >-
+      <p class="kicker">CHAPTER 2 · 1924 TO 1951</p>
+      <p class="stat"><span>55 acres</span> of today's land sits on the river side of the 1924 shoreline</p>
       <p class="caption">Miramar Garage, 3835 9th Ave (block 2186, lot 1),
-      about 1940. NYC Municipal Archives tax photo. This lot carries two flags
-      today.</p>
+      about 1940. This lot carries two flags today.</p>
       <p>Between 1924 and 1951 the creek and marsh were filled for rail yards,
       garages, depots and industry. About 55 acres of today's land sits on the
       river side of the 1924 shoreline.</p>
-      <p><span class="key" style="background:#a0522d"></span> Made land (filled
-      since 1924)<br><span class="key line" style="background:#c0392b"></span>
-      1924 shoreline</p>
-      <p class="sowhat"><b>So what:</b> fill can hide old industrial waste, and
+      <p class="sowhat"><b>Deal or No Deal:</b> fill can hide old industrial waste, and
       whoever buys the lot inherits it.</p>
     center: [-73.9170, 40.8640]
     zoom: 14.8
+    pitch: 45
+    bearing: -20
     alignment: left
     layers:
-      show: [made-land, shoreline-1924, study-area, place-names]
+      show: [fema, fema-edge, made-land, shoreline-1924, shoreline-1924-glow, study-area, place-names]
 
   - id: water-returns
     title: "2012: The water comes back"
     description: >-
+      <p class="kicker">CHAPTER 3 · 2012</p>
+      <p class="stat"><span>42%</span> of the land made since 1924 flooded in Sandy</p>
       <p>In October 2012, Hurricane Sandy pushed the Harlem River back over the
-      made land. 42% of the land made since 1924 flooded. 89 lots, with 4,099
-      homes and $327M in assessed value, sat in Sandy's flood zone. The MTA has
-      since spent more than $600M on a flood wall for the 207th Street Yard.</p>
-      <p><span class="key" style="background:#7b3294;opacity:0.6"></span> Sandy flood extent
-      (2012)<br><span class="key" style="background:#a0522d"></span> Made land</p>
-      <p class="sowhat"><b>So what:</b> the risk is not only a forecast. The
-      river has already taken this land back once.</p>
+      made land.</p>
+      <p class="sowhat"><b>Deal or No Deal:</b> Hurricane Sandy is a forecast of
+      investor risks. Over 4,000 homes were affected by this hurricane and over
+      $600M has gone towards the MTA flood wall and resiliency work.</p>
     center: [-73.9170, 40.8650]
     zoom: 14.5
+    pitch: 45
+    bearing: -20
     alignment: left
     layers:
-      show: [sandy-2012, made-land, shoreline-1924, study-area, place-names]
+      show: [fema, fema-edge, sandy-2012, made-land, shoreline-1924, shoreline-1924-glow, study-area, place-names]
 
   - id: rules-catch-up
     title: "2015 to 2018: The rules catch up"
     description: >-
-      <p>FEMA's flood maps put the waterfront in the 1% annual-chance flood zone.
-      The 2018 Inwood rezoning, about 230 acres and 62 blocks, created the
-      Special Inwood District and opened the edge to new housing.</p>
-      <p>It also placed (E) designations on 73 lots. No building permit is
-      issued on an (E) lot until hazardous-materials testing and any cleanup are
-      approved. 29 of those lots also sit in the FEMA flood zone.</p>
-      <p><span class="key" style="background:#d7191c"></span> (E)-designated lot<br>
-      <span class="key" style="background:#2b7bba"></span> FEMA 1% flood zone
-      (today)<br><span class="key line" style="background:#6a3d9a"></span> Special
-      Inwood District</p>
-      <p class="sowhat"><b>So what:</b> once a risk is written on a map or a lot
-      record, it shows up in every buyer's review, and it costs time and money.</p>
+      <p class="kicker">CHAPTER 4 · 2015 TO 2018</p>
+      <p class="stat"><span>73 lots</span> given (E) designations by the 2018 rezoning</p>
+      <p class="stat"><span>230 acres</span></p>
+      <p class="stat"><span>62 blocks</span> rezoned in August 2018, with a Special Inwood District</p>
+      <p class="sowhat"><b>Deal or No Deal:</b> Environmental (E) designated
+      lots were written into the rules in 2018, adding permitting steps. This
+      means additional scrutiny for new development under the Office of
+      Environmental Remediation.</p>
     center: [-73.9180, 40.8655]
     zoom: 14.4
+    pitch: 45
+    bearing: -20
     alignment: left
     layers:
-      show: [fema, e-lots, special-district, study-area, place-names]
-      hide: [sandy-2012, made-land, shoreline-1924]
+      show: [fema, fema-edge, e-lots, special-district, study-area, place-names]
+      hide: [sandy-2012, made-land, shoreline-1924, shoreline-1924-glow]
 
   - id: four-flags
     title: "What a buyer sees: the four-flag screen"
     description: >-
+      <p class="kicker">CHAPTER 5 · THE SCREEN</p>
+      <p class="stat"><span>220 lots</span> carry at least one flag. Taller means more flags.</p>
       <p>A buyer's environmental review (a Phase I) starts with the records.
       This screen asks four questions of every lot:</p>
       <table class="flags">
@@ -390,45 +573,49 @@ chapters:
         <tr><td>FEMA zone</td><td>Do flood rules apply?</td><td>Raised floors, flood-proofing</td></tr>
         <tr><td>(E) lot</td><td>Can I get a permit?</td><td>City-approved testing first</td></tr>
       </table>
-      <p><span class="key" style="background:#fed976"></span> 1 flag (106 lots)
-      <span class="key" style="background:#fd8d3c"></span> 2 flags (103)
-      <span class="key" style="background:#bd0026"></span> 3 flags (11)<br>
-      544 lots have no flags and are left blank. The three-flag lots include
-      Dyckman Houses and the new school site at 3761 10th Ave.</p>
-      <p class="sowhat"><b>So what:</b> every flag is a cost a buyer has to carry.
+      <p>106 lots carry one flag, 103 carry two and 11 carry three. 544 lots
+      have no flags and are left blank. The three-flag lots include Dyckman
+      Houses and the new school site at 3761 10th Ave.</p>
+      <p class="sowhat"><b>Deal or No Deal:</b> every flag is a cost a buyer has to carry.
       The more flags, the fewer builders who can afford the lot.</p>
     center: [-73.9180, 40.8655]
     zoom: 14.4
+    pitch: 58
+    bearing: -30
     alignment: left
     layers:
-      show: [flag-lots, study-area, place-names]
-      hide: [fema, e-lots, special-district]
+      show: [fema, fema-edge, flag-lots, study-area, place-names]
+      hide: [e-lots, special-district, coastal-zone, inwood-wap, cz-flag-lots, wap-flag-lots, wap-flag-lots-edge]
 
   - id: who-invests
     title: "2018 to today: Who invests"
     description: >-
+      <p class="kicker">CHAPTER 6 · 2018 TO TODAY</p>
+      <p class="stat"><span>0</span> private projects on a lot with two or more flags</p>
       <p>Twenty new buildings have been filed since the 2018 rezoning.</p>
-      <p><span class="key dot" style="background:#252525"></span> <b>13 private
+      <p><b>13 private
       projects</b> (about 1,585 homes): 6 on lots with no flags, 7 on lots with
       one flag (mostly an (E) designation), <b>none</b> on a lot with two or
       more.</p>
-      <p><span class="key dot" style="background:#1a9850"></span> <b>7 public,
+      <p><b>7 public,
       nonprofit or affordable projects</b>: 4 on lots with two or three flags,
       including North Cove (611 affordable homes) and the school site at 3761
       10th Ave.</p>
-      <p class="sowhat"><b>So what:</b> risk is not stopping investment, it is
+      <p class="sowhat"><b>Deal or No Deal:</b> risk is not stopping investment, it is
       sorting it. Money that can carry the extra cost (public funds, nonprofits,
       subsidy) builds on the flagged edge. Private money builds just past it.</p>
-      <p class="note">A pattern, not proof: 20 projects is a small sample.</p>
     center: [-73.9180, 40.8660]
     zoom: 14.4
+    pitch: 58
+    bearing: -30
     alignment: left
     layers:
-      show: [flag-lots, new-buildings, study-area, place-names]
+      show: [fema, fema-edge, flag-lots, new-buildings, study-area, place-names]
 
   - id: other-waterfronts
-    title: "Other waterfronts: who carried the cost?"
+    title: "Other waterfronts"
     description: >-
+      <p class="kicker">CHAPTER 7 · OTHER EDGES</p>
       <p>Inwood is not the first New York waterfront with this problem.</p>
       <p><b>Gowanus:</b> building followed where cleanup programs, public land
       or subsidy carried the cost.</p>
@@ -436,40 +623,41 @@ chapters:
       homes, 2,000 of them affordable.</p>
       <p><b>Domino, Williamsburg:</b> a private developer, Two Trees, carried
       the cost and raised the site 2 to 7 feet. 2,800 homes, 700 affordable.</p>
-      <p class="sowhat"><b>So what:</b> the risk can be overcome. The question
+      <p class="sowhat"><b>Deal or No Deal:</b> the risk can be overcome. The question
       for Inwood is who will pay to overcome it.</p>
     center: [-73.9500, 40.7750]
     zoom: 10.8
+    pitch: 0
+    bearing: 0
     alignment: left
     layers:
       show: [other-waterfronts, other-waterfronts-labels]
-      hide: [flag-lots, new-buildings, study-area, place-names]
+      hide: [fema, fema-edge, flag-lots, new-buildings, study-area, place-names]
 
   - id: next-2080s
     title: "The 2080s: What comes next"
     description: >-
-      <p>By the 2080s, the 100-year floodplain is projected to reach well past
-      today's flood zone. Inside it are 158 residential lots with about 8,990
-      homes. It reaches private projects that sit off today's flood line,
-      including Miramar (474 homes) and 3880 9th Ave (273 homes filed).</p>
-      <p><span class="key line" style="background:#08306b"></span> 2080s 100-year
-      floodplain<br><span class="key" style="background:#08519c"></span> Homes
-      inside it<br><span class="key" style="background:#2b7bba"></span> FEMA zone
-      (today)</p>
-      <p class="sowhat"><b>So what:</b> today's "safe" lots are only safe on
-      today's maps. Most households here rent, so they carry the risk without
-      owning the building.</p>
-      <p class="note">Renter share is a census estimate (ACS) with wide margins.</p>
+      <p class="kicker">CHAPTER 8 · THE 2080s</p>
+      <p class="stat"><span>8,990 homes</span> inside the projected 100-year floodplain. Taller means more homes.</p>
+      <p class="stat"><span>+97 lots</span> and 2,790 homes join the flood area; none are on land made since 1924</p>
+      <p class="stat"><span>54.9 → 213.2</span> acres of lots inside the flood area, today versus the 2080s</p>
+      <p class="stat"><span>8 → 109</span> public facilities inside the flood area; 56 of the 2080s set are schools, child care or youth programs</p>
+      <p class="sowhat"><b>Deal or No Deal:</b> Today’s “safe” private builds become
+      tomorrow’s flagged lots, and the cost moves to renters unless planners act
+      first.</p>
     center: [-73.9190, 40.8655]
     zoom: 14.3
+    pitch: 58
+    bearing: -30
     alignment: left
     layers:
-      show: [fema, flood-2080s, homes-2080s, study-area, place-names]
+      show: [fema, fema-edge, flood-2080s, flood-2080s-glow, homes-2080s, study-area, place-names]
       hide: [other-waterfronts, other-waterfronts-labels]
 
   - id: so-what
-    title: "So what"
+    title: "Risk Assessment Recommendation"
     description: >-
+      <p class="kicker">CONCLUSION</p>
       <p><b>Inwood's remade edge does not stop investment. It decides who can
       invest.</b></p>
       <p><b>For investors:</b> the history of a lot is now a cost on it.</p>
@@ -477,30 +665,58 @@ chapters:
       price that cost in, so public money ends up carrying it.</p>
       <p><b>For residents:</b> the people with the least choice end up living
       on the riskiest land.</p>
-      <p><b>Next:</b> add property sales since 2018 (NYC Department of Finance)
-      to test whether flagged lots sell for less.</p>
+      <p><b>Next:</b> add property sales since 2018 to test whether flagged lots sell for less.</p>
     center: [-73.9180, 40.8660]
     zoom: 14.4
+    pitch: 50
+    bearing: -20
     alignment: left
     layers:
-      show: [flag-lots, new-buildings, flood-2080s, study-area, place-names]
-      hide: [fema, homes-2080s]
+      show: [fema, fema-edge, flag-lots, new-buildings, flood-2080s, flood-2080s-glow, study-area, place-names]
+      hide: [homes-2080s]
 
 footer: >-
   <div class="story-footer">
-  <h3>Limits of this atlas</h3>
-  <p>Lots are flagged when more than 5% of their area falls in a zone. Assessed
-  value is a tax figure, not market value. The made-land layer covers fill
-  since 1924 only, and the 1891 plate is not yet lined up with the map.
-  Property sales, state cleanup (DEC) sites and older zoning years are not yet
-  added. The building pattern is a pattern, not proof.</p>
-  <h3>Data</h3>
-  <p>NYC Department of City Planning (MapPLUTO, Facilities Database, (E)
-  Designations, Special Purpose Districts); FEMA flood zones; NYC Hurricane
-  Sandy inundation zone; NYC Flood Hazard Mapper (2080s 100-year floodplain,
-  NPCC); NYC Department of Buildings (DOB NOW and BIS job filings); NYC
-  historical aerial photographs (1924, 1951); NYC Municipal Archives tax
-  photographs (about 1940); G. W. Bromley, Atlas of the City of New York (1891);
-  U.S. Census ACS; basemap © OpenStreetMap contributors, OpenFreeMap.</p>
+  <h2>Data Sources</h2>
+  <h3>Sources by chapter</h3>
+  <p><b>Intro:</b> NYC historical aerial photographs (1924); NYC Office of
+  Technology and Innovation, <a href="https://data.cityofnewyork.us/d/5zhs-2jue"
+  target="_blank" rel="noopener">Building Footprints</a> (roof heights).</p>
+  <p><b>The study area and its waterfront rules:</b> NYC Department of City
+  Planning, MapPLUTO (lots), <a href="https://services5.arcgis.com/GfwWNkhOj9bNBqoJ/arcgis/rest/services/WRP/FeatureServer/4"
+  target="_blank" rel="noopener">Coastal Zone Boundary</a> and <a href="https://services5.arcgis.com/GfwWNkhOj9bNBqoJ/arcgis/rest/services/nywap/FeatureServer/0"
+  target="_blank" rel="noopener">Inwood Waterfront Access Plan</a>; NYC Zoning
+  Resolution, <a href="https://zr.planning.nyc.gov/article-xiv/chapter-2/142-60"
+  target="_blank" rel="noopener">ZR 142-60</a>; FEMA flood zones.</p>
+  <p><b>Chapter 1, 1891:</b> G. W. Bromley, Atlas of the City of New York
+  (1891), Plate 45; 1924 shoreline traced from NYC historical aerial
+  photographs (1924).</p>
+  <p><b>Chapter 2, 1924 to 1951:</b> NYC historical aerial photographs (1924,
+  1951); NYC Department of City Planning, MapPLUTO; NYC Municipal Archives tax
+  photographs (about 1940).</p>
+  <p><b>Chapter 3, 2012:</b> NYC Hurricane Sandy inundation zone; NYC
+  Department of City Planning, MapPLUTO (homes and assessed value).</p>
+  <p><b>Chapter 4, 2015 to 2018:</b> FEMA flood zones; NYC Department of City
+  Planning, (E) Designations and Special Purpose Districts; <a href="https://council.nyc.gov/land-use/plans/inwood-rezoning/"
+  target="_blank" rel="noopener">NYC Council, Inwood Rezoning</a>.</p>
+  <p><b>Chapter 5, the four-flag screen:</b> made land, Sandy zone, FEMA zone
+  and (E) designations above, joined to MapPLUTO lots.</p>
+  <p><b>Chapter 6, who invests:</b> NYC Department of Buildings (DOB NOW and
+  BIS job filings); NYC Department of City Planning, Facilities Database.</p>
+  <p><b>Chapter 7, other waterfronts:</b> project figures carried over from the
+  Final Atlas (PDF).</p>
+  <p><b>Chapter 8, the 2080s:</b> NYC Flood Hazard Mapper (2080s 100-year
+  floodplain, NPCC); MapPLUTO (homes); U.S. Census ACS (renter share).</p>
+  <p><b>Conclusion, next step:</b> NYC Department of Finance property sales.</p>
+  <p><b>Basemap:</b> © OpenStreetMap contributors, OpenFreeMap.</p>
+  <h3>Notes on the data</h3>
+  <p>Lots are flagged when more than 5% of their area falls in a zone. Lot
+  counts for the Coastal Zone and the Waterfront Access Plan use each lot's
+  center point. Assessed value is a tax figure, not market value. The
+  made-land layer covers fill since 1924 only. The 1891 plate is shown as a
+  picture because it is not yet lined up with the map. Renter share is a
+  census estimate (ACS) with wide margins. The building pattern in Chapter 6
+  is a pattern, not proof: 20 projects is a small sample. Property sales,
+  state cleanup (DEC) sites and older zoning years are not yet added.</p>
   <p>TY'KEA TRICHELLE TALBERT | ARCH 6939</p>
   </div>
