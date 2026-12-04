@@ -487,6 +487,8 @@ chapters:
       <p>In 1891 the Harlem River side of Inwood was still Sherman Creek, salt
       marsh and open river edge. Streets had been drawn on paper, but most of
       the land along the water was not yet built.</p>
+      <p class="keylist"><span class="key line" style="background:#ff5a4e"></span> 1924 shoreline<br>
+      <span class="key" style="background:#3fa9f5"></span> FEMA 1% flood zone (today)</p>
       <p class="sowhat"><b>Deal or No Deal:</b> Made land is land that didn't
       exist before. Made land sits where the water used to be, so it's usually
       low. Over the decades they were filled in for rail yards, garages and
@@ -511,6 +513,9 @@ chapters:
       <p>Between 1924 and 1951 the creek and marsh were filled for rail yards,
       garages, depots and industry. About 55 acres of today's land sits on the
       river side of the 1924 shoreline.</p>
+      <p class="keylist"><span class="key line" style="background:#ff5a4e"></span> 1924 shoreline<br>
+      <span class="key" style="background:#ff8a3d"></span> Made land (filled since 1924)<br>
+      <span class="key" style="background:#3fa9f5"></span> FEMA 1% flood zone (today)</p>
       <p class="sowhat"><b>Deal or No Deal:</b> fill can hide old industrial waste, and
       whoever buys the lot inherits it.</p>
     center: [-73.9170, 40.8640]
@@ -528,6 +533,10 @@ chapters:
       <p class="stat"><span>42%</span> of the land made since 1924 flooded in Sandy</p>
       <p>In October 2012, Hurricane Sandy pushed the Harlem River back over the
       made land.</p>
+      <p class="keylist"><span class="key line" style="background:#ff5a4e"></span> 1924 shoreline<br>
+      <span class="key" style="background:#ff8a3d"></span> Made land (filled since 1924)<br>
+      <span class="key" style="background:#b388ff"></span> Sandy flood extent (2012)<br>
+      <span class="key" style="background:#3fa9f5"></span> FEMA 1% flood zone (today)</p>
       <p class="sowhat"><b>Deal or No Deal:</b> Hurricane Sandy is a forecast of
       investor risks. Over 4,000 homes were affected by this hurricane and over
       $600M has gone towards the MTA flood wall and resiliency work.</p>
@@ -546,6 +555,9 @@ chapters:
       <p class="stat"><span>73 lots</span> given (E) designations by the 2018 rezoning</p>
       <p class="stat"><span>230 acres</span></p>
       <p class="stat"><span>62 blocks</span> rezoned in August 2018, with a Special Inwood District</p>
+      <p class="keylist"><span class="key" style="background:#ff4d6d"></span> (E)-designated lots<br>
+      <span class="key line" style="background:#c77dff"></span> Special Inwood District<br>
+      <span class="key" style="background:#3fa9f5"></span> FEMA 1% flood zone (today)</p>
       <p class="sowhat"><b>Deal or No Deal:</b> Environmental (E) designated
       lots were written into the rules in 2018, adding permitting steps. This
       means additional scrutiny for new development under the Office of
@@ -576,6 +588,8 @@ chapters:
       <p>106 lots carry one flag, 103 carry two and 11 carry three. 544 lots
       have no flags and are left blank. The three-flag lots include Dyckman
       Houses and the new school site at 3761 10th Ave.</p>
+      <p class="keylist">Lots by number of flags: <span class="key" style="background:#ffd166"></span> 1 <span class="key" style="background:#f77f00"></span> 2 <span class="key" style="background:#ef233c"></span> 3<br>
+      <span class="key" style="background:#3fa9f5"></span> FEMA 1% flood zone (today)</p>
       <p class="sowhat"><b>Deal or No Deal:</b> every flag is a cost a buyer has to carry.
       The more flags, the fewer builders who can afford the lot.</p>
     center: [-73.9180, 40.8655]
@@ -601,6 +615,10 @@ chapters:
       nonprofit or affordable projects</b>: 4 on lots with two or three flags,
       including North Cove (611 affordable homes) and the school site at 3761
       10th Ave.</p>
+      <p class="keylist">Lots by number of flags: <span class="key" style="background:#ffd166"></span> 1 <span class="key" style="background:#f77f00"></span> 2 <span class="key" style="background:#ef233c"></span> 3<br>
+      <span class="key dot" style="background:#f4f4f4"></span> New private buildings since 2018<br>
+      <span class="key dot" style="background:#2ee59d"></span> New public, nonprofit or affordable buildings since 2018<br>
+      <span class="key" style="background:#3fa9f5"></span> FEMA 1% flood zone (today)</p>
       <p class="sowhat"><b>Deal or No Deal:</b> risk is not stopping investment, it is
       sorting it. Money that can carry the extra cost (public funds, nonprofits,
       subsidy) builds on the flagged edge. Private money builds just past it.</p>
@@ -623,6 +641,8 @@ chapters:
       homes, 2,000 of them affordable.</p>
       <p><b>Domino, Williamsburg:</b> a private developer, Two Trees, carried
       the cost and raised the site 2 to 7 feet. 2,800 homes, 700 affordable.</p>
+      <p class="keylist"><span class="key dot" style="background:#ff5a4e"></span> Inwood<br>
+      <span class="key dot" style="background:#f4f4f4"></span> Other NYC waterfronts</p>
       <p class="sowhat"><b>Deal or No Deal:</b> the risk can be overcome. The question
       for Inwood is who will pay to overcome it.</p>
     center: [-73.9500, 40.7750]
@@ -642,6 +662,9 @@ chapters:
       <p class="stat"><span>+97 lots</span> and 2,790 homes join the flood area; none are on land made since 1924</p>
       <p class="stat"><span>54.9 → 213.2</span> acres of lots inside the flood area, today versus the 2080s</p>
       <p class="stat"><span>8 → 109</span> public facilities inside the flood area; 56 of the 2080s set are schools, child care or youth programs</p>
+      <p class="keylist"><span class="key line" style="background:#4cc9f0"></span> 2080s 100-year floodplain<br>
+      <span class="key" style="background:#4cc9f0"></span> Homes inside the 2080s floodplain (taller means more homes)<br>
+      <span class="key" style="background:#3fa9f5"></span> FEMA 1% flood zone (today)</p>
       <p class="sowhat"><b>Deal or No Deal:</b> Today’s “safe” private builds become
       tomorrow’s flagged lots, and the cost moves to renters unless planners act
       first.</p>
@@ -666,6 +689,11 @@ chapters:
       <p><b>For residents:</b> the people with the least choice end up living
       on the riskiest land.</p>
       <p><b>Next:</b> add property sales since 2018 to test whether flagged lots sell for less.</p>
+      <p class="keylist">Lots by number of flags: <span class="key" style="background:#ffd166"></span> 1 <span class="key" style="background:#f77f00"></span> 2 <span class="key" style="background:#ef233c"></span> 3<br>
+      <span class="key dot" style="background:#f4f4f4"></span> New private buildings since 2018<br>
+      <span class="key dot" style="background:#2ee59d"></span> New public, nonprofit or affordable buildings since 2018<br>
+      <span class="key line" style="background:#4cc9f0"></span> 2080s 100-year floodplain<br>
+      <span class="key" style="background:#3fa9f5"></span> FEMA 1% flood zone (today)</p>
     center: [-73.9180, 40.8660]
     zoom: 14.4
     pitch: 50
